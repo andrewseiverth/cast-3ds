@@ -1,0 +1,19 @@
+# Build output
+build/
+*.elf
+*.3dsx
+*.z3dsx
+*.smdh
+*.cia
+*.3ds
+*.map
+
+# Textures generated into romfs by the Makefile
+romfs/**/*.t3x
+
+# macOS
+.DS_Store
+
+# VS Code (keep the shared IntelliSense config)
+.vscode/*
+!.vscode/c_cpp_properties.json
