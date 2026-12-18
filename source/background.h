@@ -1,15 +1,27 @@
 #pragma once
+#include <citro2d.h>
 
-namespace Background 
+class Background 
 {
-    void moveRight();
-    void moveLeft();
-    bool canMoveRight();
-    bool canMoveLeft();
-    void Draw();
-
-    const int width = 1024;
-    extern float fx, mx, bx, fBx;
+    public:
+        Background();
+        ~Background();
+        void moveRight();
+        void moveLeft();
+        bool canMoveRight();
+        bool canMoveLeft();
+        void Draw();
+        bool loaded;
+        enum class Bg : size_t { foreground, midground, background, farBackground, Count };
     
-    const float fStep = 2, mStep = 1, bStep = .5f;
+    private:
+        C2D_SpriteSheet backgrounds;
+
+        const int bgWidth = 1024;
+        float fx = 0;
+        float mx = 0;
+        float bx = 0;
+        float fBx = 0;
+        
+        const float fStep = 2, mStep = 1, bStep = .5f;
 };

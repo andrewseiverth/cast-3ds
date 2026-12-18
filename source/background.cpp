@@ -1,6 +1,6 @@
-#include "assets.h"
 #include "constants.h"
 #include "background.h"
+#include <citro2d.h>
 
 /**
  * Perceptually move the character right by moving the background to the left.
@@ -8,12 +8,21 @@
  * @author P.Duncan
  */
 
-using namespace Background;
+Background::Background()
+{
+    backgrounds = C2D_SpriteSheetLoad("romfs:/gfx/backgrounds.t3x");
 
-float Background::fx  = 0;
-float Background::mx  = 0;
-float Background::bx  = 0;
-float Background::fBx = 0;
+    if (!(backgrounds)) 
+        loaded = false;
+    else
+        loaded = C2D_SpriteSheetCount(backgrounds) == (size_t)Bg::Count;
+}
+
+Background::~Background()
+{
+    if (backgrounds) 
+        C2D_SpriteSheetFree(backgrounds);
+}
 
 void Background::moveRight() 
 {
@@ -27,7 +36,8 @@ void Background::moveRight()
  * Moves different layers of background at different speeds to achieve parallax effect.
  * @author P.Duncan
  */
-void Background::moveLeft() {
+void Background::moveLeft() 
+{
     fx += fStep;
     mx += mStep;
     bx += bStep;
@@ -38,8 +48,9 @@ void Background::moveLeft() {
  * @return true iff calling moveRight() would not move any image partially offscreen
  * @author P.Duncan
  */
-bool Background::canMoveRight() {
-    if (fx + width > TOP_WIDTH + fStep) {
+bool Background::canMoveRight() 
+{
+    if (fx + bgWidth > TOP_WIDTH + fStep) {
         return true;
     }
     return false;
@@ -50,7 +61,8 @@ bool Background::canMoveRight() {
  * @return true iff calling moveLeft() would not move any image partially offscreen
  * @author P.Duncan
  */
-bool Background::canMoveLeft() {
+bool Background::canMoveLeft() 
+{
     if (fx + fStep < 0)
         return true;
     return false;
@@ -60,9 +72,10 @@ bool Background::canMoveLeft() {
  * Draw all four images at their current x-value. All y-values stay the same as initialization (y=0)
  * @author P.Duncan
  */
-void Background::Draw() {
-    C2D_DrawImageAt(Assets::background(Bg::farBackground), fBx, 0, 0.0f);
-    C2D_DrawImageAt(Assets::background(Bg::background), bx, 0, 0.0f);
-    C2D_DrawImageAt(Assets::background(Bg::midground), mx, 0, 0.0f);
-    C2D_DrawImageAt(Assets::background(Bg::foreground), fx, 0, 0.0f);
+void Background::Draw() 
+{
+    C2D_DrawImageAt(C2D_SpriteSheetGetImage(backgrounds, (size_t)Bg::farBackground), fBx, 0, 0.0f);
+    C2D_DrawImageAt(C2D_SpriteSheetGetImage(backgrounds, (size_t)Bg::background), bx, 0, 0.0f);
+    C2D_DrawImageAt(C2D_SpriteSheetGetImage(backgrounds, (size_t)Bg::midground), mx, 0, 0.0f);
+    C2D_DrawImageAt(C2D_SpriteSheetGetImage(backgrounds, (size_t)Bg::foreground), fx, 0, 0.0f);
 }

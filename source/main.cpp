@@ -1,4 +1,3 @@
-#include "assets.h"
 #include "background.h"
 #include "constants.h"
 #include <3ds.h>
@@ -8,7 +7,7 @@
 #include "character.h"
 
 // prototypes
-void handleMovement(u32 kHeld, Character *player);
+void handleMovement(u32 kHeld, Character *player, Background *landscape);
 
 int main() {
     // Init services
@@ -23,8 +22,9 @@ int main() {
 
     // Create the player sprite
     Character player(TOP_WIDTH/2, 160); // create character and put it mid-screen
+    Background landscape;
 
-    if (!Assets::load() && player.loaded) 
+    if (!landscape.loaded || !player.loaded) 
     {
         printf("Sheet load FAILED\n");
         printf("Press START to exit\n");
@@ -48,18 +48,17 @@ int main() {
 
         if (kDown & KEY_START) break;   // return to the Homebrew Launcher
 
-        handleMovement(kHeld, &player);
+        handleMovement(kHeld, &player, &landscape);
 
         C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
         C2D_TargetClear(top, C2D_Color32(20, 20, 40, 255));
         C2D_SceneBegin(top);
-        Background::Draw();
+        landscape.Draw();
         player.Draw();
         C3D_FrameEnd(0);
     }
 
     // Close stuff out before the game closes
-    Assets::unload();
     C2D_Fini();
     C3D_Fini();
     gfxExit();
@@ -67,12 +66,12 @@ int main() {
     return 0;
 }
 
-void handleMovement(u32 kHeld, Character *player) 
+void handleMovement(u32 kHeld, Character *player, Background *landscape) 
 {
     if (kHeld & KEY_RIGHT) 
     {
-        if (player->isCentered() && Background::canMoveRight()) {
-            Background::moveRight();
+        if (player->isCentered() && landscape->canMoveRight()) {
+            landscape->moveRight();
             player->nextImageRight();
         } 
         else if (player->canMoveRight()) 
@@ -83,8 +82,8 @@ void handleMovement(u32 kHeld, Character *player)
     } 
     else if (kHeld & KEY_LEFT) 
     {
-        if (player->isCentered() && Background::canMoveLeft()) {
-            Background::moveLeft();
+        if (player->isCentered() && landscape->canMoveLeft()) {
+            landscape->moveLeft();
             player->nextImageLeft();
         } 
         else if (player->canMoveLeft()) 
