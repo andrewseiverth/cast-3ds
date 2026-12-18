@@ -1,0 +1,8 @@
+--atlas -f rgba -z auto
+menu/background.png
+menu/logo.png
+menu/buttons/play.png
+menu/buttons/stats.png
+menu/buttons/controls.png
+menu/buttons/credits.png
+menu/buttons/quit.png

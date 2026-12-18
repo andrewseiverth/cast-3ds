@@ -3,8 +3,8 @@
 #include <3ds.h>
 #include <citro2d.h>
 #include <cstdlib>
-#include <time.h>
 #include "character.h"
+#include "menu.h"
 
 // prototypes
 void handleMovement(u32 kHeld, Character *player, Background *landscape);
@@ -16,46 +16,54 @@ int main() {
     C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
     C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
     C2D_Prepare();
-    consoleInit(GFX_BOTTOM, NULL);
+    //consoleInit(GFX_BOTTOM, NULL);
 
     C3D_RenderTarget* top = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
+    C3D_RenderTarget* bottom = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
 
-    // Create the player sprite
-    Character player(TOP_WIDTH/2, 160); // create character and put it mid-screen
-    Background landscape;
+    Menu mainMenu;
 
-    if (!landscape.loaded || !player.loaded) 
+    while (aptMainLoop() && mainMenu.run(top, bottom))
     {
-        printf("Sheet load FAILED\n");
-        printf("Press START to exit\n");
+        // Create the player sprite
+        Character player(TOP_WIDTH/2, 160); // create character and put it mid-screen
+        Background landscape;
+        if (!landscape.loaded || !player.loaded) 
+        {
+            printf("Sheet load FAILED\n");
+            printf("Press START to exit\n");
+            while (aptMainLoop()) 
+            {
+                hidScanInput();
+                if (hidKeysDown() & KEY_START) return 0;
+                gfxFlushBuffers();
+                gfxSwapBuffers();
+                gspWaitForVBlank();
+            }
+            return 1;
+        }
+        printf("Sheet OK\n");
+
         while (aptMainLoop()) 
         {
             hidScanInput();
-            if (hidKeysDown() & KEY_START) return 0;
-            gfxFlushBuffers();
-            gfxSwapBuffers();
-            gspWaitForVBlank();
-        }
-        return 1;
-    }
-    printf("Sheet OK\n");
+            u32 kDown = hidKeysDown();
+            u32 kHeld = hidKeysHeld();
 
-    while (aptMainLoop()) 
-    {
-        hidScanInput();
-        u32 kDown = hidKeysDown();
-        u32 kHeld = hidKeysHeld();
+            if (kDown & KEY_START) break;   // return to the Homebrew Launcher
 
-        if (kDown & KEY_START) break;   // return to the Homebrew Launcher
+            handleMovement(kHeld, &player, &landscape);
 
-        handleMovement(kHeld, &player, &landscape);
-
-        C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
-        C2D_TargetClear(top, C2D_Color32(20, 20, 40, 255));
-        C2D_SceneBegin(top);
-        landscape.Draw();
-        player.Draw();
-        C3D_FrameEnd(0);
+            C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+            C2D_TargetClear(top, C2D_Color32(20, 20, 40, 255));
+            C2D_SceneBegin(top);
+            landscape.Draw();
+            player.Draw();
+            C2D_TargetClear(bottom, C2D_Color32(0, 0, 0, 255));
+            C2D_SceneBegin(bottom);
+            C3D_FrameEnd(0);
+        } 
+        break;
     }
 
     // Close stuff out before the game closes
