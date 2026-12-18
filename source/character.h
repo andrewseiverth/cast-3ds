@@ -36,7 +36,7 @@
 class Character {
     public:
         Character(int x, int y);
-        //~Character(); // destructor
+        ~Character(); // destructor
         void free(void);
         void moveRight();
         void moveLeft();

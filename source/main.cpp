@@ -64,7 +64,6 @@ int main() {
 
     // Close stuff out before the game closes
     Assets::unload();
-    player.free();
     C2D_Fini();
     C3D_Fini();
     gfxExit();

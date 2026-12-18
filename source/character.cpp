@@ -37,8 +37,7 @@ Character::Character(int x, int y) {
 }
 
 // destructor; unload the sprite sheet
-
-void Character::free(void)
+Character::~Character(void)
 {
     if (sprites) 
         C2D_SpriteSheetFree(sprites);
