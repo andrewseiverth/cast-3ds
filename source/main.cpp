@@ -48,10 +48,6 @@ int main() {
 
         if (kDown & KEY_START) break;   // return to the Homebrew Launcher
 
-        // D-Pad moves it, L/R rotates it
-        // TODO: movement to seperate function
-        // handle animations
-        // handle movement to borders
         handleMovement(kHeld, &player);
 
         C3D_FrameBegin(C3D_FRAME_SYNCDRAW);

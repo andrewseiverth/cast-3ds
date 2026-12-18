@@ -6,6 +6,7 @@
 #include "character.h"
 #include <citro2d.h>
 #include "constants.h"
+#include <unistd.h>
 
 /**
  * Constructor Function
@@ -104,7 +105,7 @@ bool Character::isCentered() {
  */
 void Character::nextImageRight() {
     if (imageIndex <= 2) {
-       imageIndex += 0.5;
+       imageIndex += 0.125f;
     } else {
         imageIndex = 0;
     }
@@ -116,7 +117,7 @@ void Character::nextImageRight() {
  */
 void Character::nextImageLeft() {
     if (4 <= imageIndex && imageIndex <= 6) {
-       imageIndex += 0.5;
+       imageIndex += 0.125f;
     } else {
         imageIndex = 4;
     }

@@ -10,10 +10,10 @@
 
 using namespace Background;
 
-int Background::fx  = 0;
-int Background::mx  = 0;
-int Background::bx  = 0;
-int Background::fBx = 0;
+float Background::fx  = 0;
+float Background::mx  = 0;
+float Background::bx  = 0;
+float Background::fBx = 0;
 
 void Background::moveRight() 
 {

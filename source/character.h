@@ -56,6 +56,6 @@ class Character {
         C2D_SpriteSheet sprites;
         float imageIndex;
         int width, height;
-        int xPosition, yPosition;
-        const int stepSize = 4;
+        float xPosition, yPosition;
+        const int stepSize = 2;
 };
