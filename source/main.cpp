@@ -5,6 +5,10 @@
 #include <citro2d.h>
 #include <cstdlib>
 #include <time.h>
+#include "character.h"
+
+// prototypes
+void handleMovement(u32 kHeld, Character *player);
 
 int main() {
     // Init services
@@ -17,7 +21,10 @@ int main() {
 
     C3D_RenderTarget* top = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
 
-    if (!Assets::load()) 
+    // Create the player sprite
+    Character player(TOP_WIDTH/2, 160); // create character and put it mid-screen
+
+    if (!Assets::load() && player.loaded) 
     {
         printf("Sheet load FAILED\n");
         printf("Press START to exit\n");
@@ -33,11 +40,6 @@ int main() {
     }
     printf("Sheet OK\n");
 
-    // Create the player sprite
-    C2D_Sprite player;
-    Assets::makeSprite(player, Img::forwardRow1);
-    C2D_SpriteSetPos(&player, TOP_WIDTH / 2, 180);    // put it mid-screen
-
     while (aptMainLoop()) 
     {
         hidScanInput();
@@ -50,29 +52,50 @@ int main() {
         // TODO: movement to seperate function
         // handle animations
         // handle movement to borders
-        if (kHeld & KEY_LEFT)
-        {
-            if (Background::canMoveLeft())
-                Background::moveLeft();
-        }
-        if (kHeld & KEY_RIGHT)
-        {
-            if (Background::canMoveRight())
-                Background::moveRight();
-        }
+        handleMovement(kHeld, &player);
 
         C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
         C2D_TargetClear(top, C2D_Color32(20, 20, 40, 255));
         C2D_SceneBegin(top);
         Background::Draw();
-        C2D_DrawSprite(&player);
+        player.Draw();
         C3D_FrameEnd(0);
     }
 
     // Close stuff out before the game closes
+    Assets::unload();
+    player.free();
     C2D_Fini();
     C3D_Fini();
     gfxExit();
     romfsExit();
     return 0;
+}
+
+void handleMovement(u32 kHeld, Character *player) 
+{
+    if (kHeld & KEY_RIGHT) 
+    {
+        if (player->isCentered() && Background::canMoveRight()) {
+            Background::moveRight();
+            player->nextImageRight();
+        } 
+        else if (player->canMoveRight()) 
+        {
+            player->moveRight();
+            player->nextImageRight();
+        }
+    } 
+    else if (kHeld & KEY_LEFT) 
+    {
+        if (player->isCentered() && Background::canMoveLeft()) {
+            Background::moveLeft();
+            player->nextImageLeft();
+        } 
+        else if (player->canMoveLeft()) 
+        {
+            player->moveLeft();
+            player->nextImageLeft();
+        }
+    }
 }

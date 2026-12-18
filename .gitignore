@@ -3,6 +3,7 @@ build/
 *.elf
 *.3dsx
 *.z3dsx
+*.lst
 *.smdh
 *.cia
 *.3ds
