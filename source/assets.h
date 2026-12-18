@@ -6,7 +6,8 @@ enum class Img : size_t { forwardRow1, forwardRow2, forwardRow3, forwardRow4, re
 // Same order as gfx/backgrounds.t3s
 enum class Bg : size_t { foreground, midground, background, farBackground, Count };
 
-namespace Assets {
+namespace Assets
+{
     bool load();      // call once at startup; returns false on failure
     void unload();    // call once at exit
     C2D_Image image(Img id);

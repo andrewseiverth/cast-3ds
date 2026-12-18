@@ -1,11 +1,10 @@
 #include "assets.h"
+#include "background.h"
+#include "constants.h"
 #include <3ds.h>
 #include <citro2d.h>
 #include <cstdlib>
 #include <time.h>
-
-static constexpr float TOP_WIDTH  = 400.0f;
-static constexpr float TOP_HEIGHT = 240.0f;
 
 int main() {
     // Init services
@@ -34,10 +33,10 @@ int main() {
     }
     printf("Sheet OK\n");
 
-    // Create a sprite from image #0 in the sheet
+    // Create the player sprite
     C2D_Sprite player;
     Assets::makeSprite(player, Img::forwardRow1);
-    C2D_SpriteSetPos(&player, TOP_WIDTH / 2, TOP_HEIGHT / 2);    // put it mid-screen
+    C2D_SpriteSetPos(&player, TOP_WIDTH / 2, 180);    // put it mid-screen
 
     while (aptMainLoop()) 
     {
@@ -48,16 +47,24 @@ int main() {
         if (kDown & KEY_START) break;   // return to the Homebrew Launcher
 
         // D-Pad moves it, L/R rotates it
-        if (kHeld & KEY_LEFT)  C2D_SpriteMove(&player, -2.0f, 0.0f);
-        if (kHeld & KEY_RIGHT) C2D_SpriteMove(&player,  2.0f, 0.0f);
-        if (kHeld & KEY_UP)    C2D_SpriteMove(&player, 0.0f, -2.0f);
-        if (kHeld & KEY_DOWN)  C2D_SpriteMove(&player, 0.0f,  2.0f);
-        if (kHeld & KEY_L)     C2D_SpriteRotateDegrees(&player, -2.0f);
-        if (kHeld & KEY_R)     C2D_SpriteRotateDegrees(&player,  2.0f);
+        // TODO: movement to seperate function
+        // handle animations
+        // handle movement to borders
+        if (kHeld & KEY_LEFT)
+        {
+            if (Background::canMoveLeft())
+                Background::moveLeft();
+        }
+        if (kHeld & KEY_RIGHT)
+        {
+            if (Background::canMoveRight())
+                Background::moveRight();
+        }
 
         C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
         C2D_TargetClear(top, C2D_Color32(20, 20, 40, 255));
         C2D_SceneBegin(top);
+        Background::Draw();
         C2D_DrawSprite(&player);
         C3D_FrameEnd(0);
     }
