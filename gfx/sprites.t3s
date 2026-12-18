@@ -1,0 +1,21 @@
+--atlas -f rgba -z auto
+fisherman/forward/row/1.png
+fisherman/forward/row/2.png
+fisherman/forward/row/3.png
+fisherman/forward/row/4.png
+fisherman/reverse/row/1.png
+fisherman/reverse/row/2.png
+fisherman/reverse/row/3.png
+fisherman/reverse/row/4.png
+fisherman/forward/hook/1.png
+fisherman/forward/hook/2.png
+fisherman/forward/hook/3.png
+fisherman/forward/hook/4.png
+fisherman/forward/hook/5.png
+fisherman/forward/hook/6.png
+fisherman/reverse/hook/1.png
+fisherman/reverse/hook/2.png
+fisherman/reverse/hook/3.png
+fisherman/reverse/hook/4.png
+fisherman/reverse/hook/5.png
+fisherman/reverse/hook/6.png

@@ -1,0 +1,5 @@
+--atlas -f rgba -z auto
+landscapes/water.png
+landscapes/trees.png
+landscapes/mountains.png
+landscapes/sky.png
