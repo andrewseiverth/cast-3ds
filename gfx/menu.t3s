@@ -1,5 +1,6 @@
 --atlas -f rgba -z auto
-menu/background.png
+menu/background_top.png
+menu/background_bottom.png
 menu/logo.png
 menu/buttons/play.png
 menu/buttons/stats.png

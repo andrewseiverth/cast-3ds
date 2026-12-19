@@ -53,7 +53,7 @@ class Character {
 
     private:    
         C2D_Sprite player;
-        C2D_SpriteSheet sprites;
+        C2D_SpriteSheet sprites = nullptr;
         float imageIndex;
         int width, height;
         float xPosition, yPosition;

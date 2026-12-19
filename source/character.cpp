@@ -26,10 +26,6 @@ Character::Character(int x, int y) {
     else
         loaded = C2D_SpriteSheetCount(sprites) == (size_t)Img::Count;
 
-    C2D_SpriteFromSheet(&player, sprites, (size_t)imageIndex);
-    C2D_SpriteSetCenter(&player, 0.5f, 0.5f); // pivot = center of the image
-    C2D_SpriteSetPos(&player, x, y);
-
     imageIndex = 0;
     xPosition = x;
     yPosition = y;

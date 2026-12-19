@@ -12,8 +12,7 @@ class Menu
          
     private:
         const int buttonWidth = 188;
-        int buttonStartX;
-        enum class Img : size_t { background, logo, playButton, statsButton, controlsButton, creditsButton, quitButton, Count};
+        enum class Img : size_t { background_top, background_bottom, logo, playButton, statsButton, controlsButton, creditsButton, quitButton, Count};
 
         C2D_SpriteSheet sprites = nullptr;
         MenuButton playButton;

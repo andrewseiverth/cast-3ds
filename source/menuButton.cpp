@@ -20,5 +20,13 @@ bool MenuButton::clicked(void)
 
     touchPosition touch;
     hidTouchRead(&touch);
-    return true;
+    
+    if (touch.px >= xPosition && touch.px <= xPosition + width)
+    {
+        if (touch.py >= yPosition && touch.py <= yPosition + 44)
+        {
+            return true;
+        }
+    }
+    return false;
 }

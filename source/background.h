@@ -15,7 +15,7 @@ class Background
         enum class Bg : size_t { foreground, midground, background, farBackground, Count };
     
     private:
-        C2D_SpriteSheet backgrounds;
+        C2D_SpriteSheet backgrounds = nullptr;
 
         const int bgWidth = 1024;
         float fx = 0;
