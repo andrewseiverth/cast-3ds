@@ -1,3 +1,4 @@
+#include "audio.h"
 #include "background.h"
 #include "constants.h"
 #include <3ds.h>
@@ -17,6 +18,15 @@ int main() {
     C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
     C2D_Init(C2D_DEFAULT_MAX_OBJECTS);
     C2D_Prepare();
+    
+    Audio::init();
+    Audio::load(Audio::Track::ButtonClick);
+    Audio::load(Audio::Track::Row);
+    Audio::load(Audio::Track::Cast);
+    Audio::load(Audio::Track::Reel);
+    Audio::load(Audio::Track::LoseFish);
+    Audio::load(Audio::Track::MenuMusic);
+    Audio::load(Audio::Track::MainMusic);
 
     C3D_RenderTarget* top = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
     C3D_RenderTarget* bottom = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
@@ -41,6 +51,7 @@ int main() {
     C2D_Fini();
     C3D_Fini();
     gfxExit();
+    Audio::shutdown();
     romfsExit();
     return 0;
 }
@@ -69,8 +80,11 @@ int runGame(C3D_RenderTarget *top, C3D_RenderTarget *bottom)
         return 1;
     }
 
+    Audio::play(Audio::Track::MainMusic);
+
     while (aptMainLoop()) 
     {
+        Audio::update();
         hidScanInput();
         u32 kDown = hidKeysDown();
         u32 kHeld = hidKeysHeld();

@@ -1,3 +1,4 @@
+#include "audio.h"
 #include <citro2d.h>
 #include "menu.h"
 #include "menuButton.h"
@@ -32,32 +33,41 @@ bool Menu::run(void)
     // Force a fresh texture binding if a sheet address was reused.
     C2D_Prepare();
 
+    Audio::play(Audio::Track::MenuMusic);
+
     while (aptMainLoop())
     {
         showMain(); // draw main menu
 
         hidScanInput();
         
+        Audio::update();
+
         if (playButton.clicked())
         {
+            Audio::play(Audio::Track::ButtonClick);
             return true;
         }
         else if (statsButton.clicked())
         {
+            Audio::play(Audio::Track::ButtonClick);
             // open statistics
         }
         else if (controlsButton.clicked())
         {
+            Audio::play(Audio::Track::ButtonClick);
             // open instructions
             showInstructions();
         }
         else if (creditsButton.clicked())
         {
+            Audio::play(Audio::Track::ButtonClick);
             // open credits
             showCredits();
         }
         else if (quitButton.clicked())
         {
+            Audio::play(Audio::Track::ButtonClick);
             return false;
         }
     }
@@ -144,7 +154,7 @@ void Menu::showCredits()
     C2D_DrawText(&title, C2D_AlignCenter | C2D_WithColor,
                  TOP_WIDTH / 2, 4, 0, 1.2f, 1.2f, white);
     C2D_DrawText(&credits, C2D_AlignLeft | C2D_WithColor | C2D_WordWrap,
-                 margin, 44, 0, 0.4f, 0.4f, white, TOP_WIDTH - 2 * margin);
+                 margin, 44, 0, 0.5f, 0.5f, white, TOP_WIDTH - 2 * margin);
 
     C3D_FrameEnd(0);
 
@@ -172,9 +182,13 @@ void Menu::waitBack()
 
     while (aptMainLoop())
     {
+        Audio::update();
         gspWaitForVBlank();
         hidScanInput();
         if (hidKeysDown() & (KEY_TOUCH | KEY_B))
+        {
+            Audio::play(Audio::Track::ButtonClick);
             return;
+        }
     }
 }
