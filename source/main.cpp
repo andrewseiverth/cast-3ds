@@ -25,9 +25,9 @@ int main() {
     {
         bool startGame = false;
         {
-            Menu mainMenu;                                   // loads the menu sheet
+            Menu mainMenu(top, bottom);                                   // loads the menu sheet
             if (mainMenu.loaded)
-                startGame = mainMenu.run(top, bottom);       // true = Play, false = Quit
+                startGame = mainMenu.run();       // true = Play, false = Quit
         }   // mainMenu destroyed here: menu sheet freed while graphics still run
 
         if (!startGame)

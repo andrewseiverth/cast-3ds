@@ -5,9 +5,9 @@
 class Menu
 {
     public:
-        Menu();
+        Menu(C3D_RenderTarget* topScreen, C3D_RenderTarget* bottomScreen);
         ~Menu();
-        bool run(C3D_RenderTarget* top, C3D_RenderTarget* bottom);
+        bool run(void);
         bool loaded;
          
     private:
@@ -21,9 +21,15 @@ class Menu
         MenuButton creditsButton;
         MenuButton quitButton;
 
+        C3D_RenderTarget* top;
+        C3D_RenderTarget* bottom;
+
+        const float margin = 12.0f;
+        const u32 white = C2D_Color32(255, 255, 255, 255);
+
         void showMain(void);
         void showInstructions(void);
         void showStats(void);
         void showCredits(void);
-        void backButton(void);
+        void waitBack();
 };
