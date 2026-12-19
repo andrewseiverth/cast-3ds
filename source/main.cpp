@@ -47,6 +47,9 @@ int main() {
 
 int runGame(C3D_RenderTarget *top, C3D_RenderTarget *bottom)
 {
+    // Force a fresh texture binding if a sheet address was reused.
+    C2D_Prepare();
+
     // Create the player sprite
     Character player(TOP_WIDTH/2, 160); // create character and put it mid-screen
     Background landscape;

@@ -26,6 +26,9 @@ Menu::~Menu()
 
 bool Menu::run(C3D_RenderTarget* top, C3D_RenderTarget* bottom)
 {
+    // Force a fresh texture binding if a sheet address was reused.
+    C2D_Prepare();
+
     while (aptMainLoop())
     {
         C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
