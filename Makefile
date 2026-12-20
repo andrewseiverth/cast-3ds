@@ -37,9 +37,13 @@ SOURCES		:=	source
 DATA		:=	data
 INCLUDES	:=	include
 GRAPHICS	:=	gfx
-#GFXBUILD	:=	$(BUILD)
 ROMFS		:=	romfs
 GFXBUILD	:=	$(ROMFS)/gfx
+
+APP_TITLE	:= Cast
+APP_DESCRIPTION := A story-based progression fishing game
+APP_AUTHOR 	:= Andrew Seiverth
+ICON		:= icon.png
 
 #---------------------------------------------------------------------------------
 # options for code generation
