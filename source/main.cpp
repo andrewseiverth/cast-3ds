@@ -22,7 +22,7 @@ bool fishReel(int *rarityIndex);
 
 // helper functions
 void waitBack(C3D_RenderTarget *bottom);
-void darkenScreen(void);
+void darkenScreen(C3D_RenderTarget *top);
 void wait(float seconds);
 void refresh(Character& player, Background& landscape, C3D_RenderTarget *top, C3D_RenderTarget *bottom);
 
@@ -128,7 +128,6 @@ int runGame(C3D_RenderTarget *top, C3D_RenderTarget *bottom)
             int rarityIndex = 0;
 
             fishNum = fish(bait_value, &rarityIndex); // fish first
-            darkenScreen();
             if(fishReel(&rarityIndex)) // play game to cast in
             {
                 // fish was caught!
@@ -150,7 +149,7 @@ int runGame(C3D_RenderTarget *top, C3D_RenderTarget *bottom)
                 }
                 
                 // display fish caught
-                darkenScreen();
+                darkenScreen(top);
                 dispFish(fishNum, &rarityIndex, top, bottom);
 
                 // add coins from fish
@@ -303,15 +302,17 @@ void dispFish(int fishNum, int *rarityIndex, C3D_RenderTarget *top, C3D_RenderTa
     }
 
     C2D_DrawText(&fishName, C2D_WithColor, 215, 83, 0, .5f, .5f, HEX_TO_C2D(WHITE));
-    C2D_DrawText(&length_, C2D_WithColor, 245, 109, 0, .35f, .35f, HEX_TO_C2D(WHITE));
-    C2D_DrawText(&weight_, C2D_WithColor, 245, 125, 0, .35f, .35f, HEX_TO_C2D(WHITE));
-    C2D_DrawText(&fishRarity_, C2D_WithColor, 245, 141, 0, .35f, .35f, HEX_TO_C2D(fishRarityColors[*rarityIndex]));
+    C2D_DrawText(&length_, C2D_WithColor, 245, 108, 0, .35f, .35f, HEX_TO_C2D(WHITE));
+    C2D_DrawText(&weight_, C2D_WithColor, 245, 124, 0, .35f, .35f, HEX_TO_C2D(WHITE));
+    C2D_DrawText(&fishRarity_, C2D_WithColor, 245, 139, 0, .35f, .35f, HEX_TO_C2D(fishRarityColors[*rarityIndex]));
 
     C3D_FrameEnd(0);
 
     waitBack(bottom);
 }
 
+// TODO: implement fishing mini-games
+// returns true if fish caught
 bool fishReel(int *rarityIndex)
 {
     return true;
@@ -347,9 +348,16 @@ void waitBack(C3D_RenderTarget *bottom)
     }
 }
 
-// TODO: Will darken the screen
-void darkenScreen(void)
+// Darkens the top screen
+void darkenScreen(C3D_RenderTarget *top)
 {
+    C3D_FrameBegin(C3D_FRAME_SYNCDRAW);
+    C2D_SceneBegin(top);
+
+    C2D_DrawRectSolid(0, 0, 0, TOP_WIDTH, TOP_HEIGHT, C2D_Color32(0, 0, 0, 127));
+
+    C3D_FrameEnd(0);
+
     return;
 }
 
