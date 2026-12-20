@@ -36,6 +36,8 @@
 class Character {
     public:
         Character(int x, int y);
+        Character(const Character&) = delete;
+        Character& operator=(const Character&) = delete;
         ~Character(); // destructor
         void free(void);
         void moveRight();

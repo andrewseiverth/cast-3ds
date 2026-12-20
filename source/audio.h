@@ -1,3 +1,5 @@
+// Audio Module created by Codex - sorry, I didn't feel like doing all that
+
 #pragma once
 
 // Call from the game thread after romfsInit(). This module owns NDSP channels 0-5.

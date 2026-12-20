@@ -5,6 +5,8 @@ class Background
 {
     public:
         Background();
+        Background(const Background&) = delete;
+        Background& operator=(const Background&) = delete;
         ~Background();
         void moveRight();
         void moveLeft();

@@ -1,3 +1,5 @@
+// Audio Module created by Codex - sorry, I didn't feel like doing all that
+
 #include "audio.h"
 #include <3ds.h>
 #include <cstdio>

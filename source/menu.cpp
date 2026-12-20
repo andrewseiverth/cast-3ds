@@ -122,9 +122,9 @@ void Menu::showInstructions()
     C2D_TargetClear(top, C2D_Color32(0, 0, 0, 255));
     C2D_SceneBegin(top);
     C2D_DrawText(&title, C2D_AlignCenter | C2D_WithColor,
-                 TOP_WIDTH / 2, 4, 0, 1.2f, 1.2f, white);
+                 TOP_WIDTH / 2, 4, 0, 1.2f, 1.2f, HEX_TO_C2D(WHITE));
     C2D_DrawText(&instructions, C2D_AlignLeft | C2D_WithColor | C2D_WordWrap,
-                 margin, 44, 0, 0.8f, 0.8f, white, TOP_WIDTH - 2 * margin);
+                 margin, 44, 0, 0.8f, 0.8f, HEX_TO_C2D(WHITE), TOP_WIDTH - 2 * margin);
 
     C3D_FrameEnd(0);
 
@@ -152,9 +152,9 @@ void Menu::showCredits()
     C2D_TargetClear(top, C2D_Color32(0, 0, 0, 255));
     C2D_SceneBegin(top);
     C2D_DrawText(&title, C2D_AlignCenter | C2D_WithColor,
-                 TOP_WIDTH / 2, 4, 0, 1.2f, 1.2f, white);
+                 TOP_WIDTH / 2, 4, 0, 1.2f, 1.2f, HEX_TO_C2D(WHITE));
     C2D_DrawText(&credits, C2D_AlignLeft | C2D_WithColor | C2D_WordWrap,
-                 margin, 44, 0, 0.5f, 0.5f, white, TOP_WIDTH - 2 * margin);
+                 margin, 44, 0, 0.5f, 0.5f, HEX_TO_C2D(WHITE), TOP_WIDTH - 2 * margin);
 
     C3D_FrameEnd(0);
 

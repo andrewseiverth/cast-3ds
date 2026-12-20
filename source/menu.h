@@ -25,7 +25,6 @@ class Menu
         C3D_RenderTarget* bottom;
 
         const float margin = 12.0f;
-        const u32 white = C2D_Color32(255, 255, 255, 255);
 
         void showMain(void);
         void showInstructions(void);
