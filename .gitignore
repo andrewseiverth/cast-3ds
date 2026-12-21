@@ -15,6 +15,5 @@ romfs/**/*.t3x
 # macOS
 .DS_Store
 
-# VS Code (keep the shared IntelliSense config)
+# VS Code
 .vscode/*
-!.vscode/c_cpp_properties.json
